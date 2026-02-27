@@ -73,14 +73,7 @@ export default function BudgetPage() {
   }
 
   const resetForm = () => {
-    setForm({
-      id: null,
-      category: '',
-      amount: '',
-      date: '',
-      type: 'EXPENSE',
-      description: ''
-    })
+    setForm({ id: null, category: '', amount: '', date: '', type: 'EXPENSE', description: '' })
   }
 
   /* -------------------- BUDGET -------------------- */
@@ -105,12 +98,14 @@ export default function BudgetPage() {
 
   const budgetExists = allLimits.some(l => l.month === month)
 
+  const inputClass = "w-full px-4 py-4 text-lg rounded-xl border border-gray-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors duration-200"
+
   /* ====================== UI ====================== */
   return (
-    <div className="min-h-screen bg-slate-100 px-4 py-10">
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-900 px-4 py-10 transition-colors duration-300">
       {/* Toast */}
       {toast.message && (
-        <div className="fixed top-6 right-6 z-50 bg-black text-white px-6 py-3 rounded-xl shadow-xl">
+        <div className="fixed top-6 right-6 z-50 bg-black dark:bg-white dark:text-black text-white px-6 py-3 rounded-xl shadow-xl">
           {toast.message}
         </div>
       )}
@@ -118,12 +113,12 @@ export default function BudgetPage() {
       <div className="max-w-7xl mx-auto space-y-10">
 
         {/* ---------- HEADER ---------- */}
-        <div className="bg-white rounded-2xl p-8 shadow-sm flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm border dark:border-slate-700 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div>
-            <h1 className="text-4xl font-extrabold text-gray-900">
-              Budget & Transactions
+            <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white">
+              Every Transaction matters
             </h1>
-            <p className="text-gray-600 mt-1">
+            <p className="text-gray-600 dark:text-gray-400 mt-1">
               Manage spending and monthly limits in one place
             </p>
           </div>
@@ -148,27 +143,26 @@ export default function BudgetPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
           {/* ---------- TRANSACTION CARD ---------- */}
-          <div className="bg-white rounded-2xl p-8 shadow-sm">
-            <h2 className="text-2xl font-bold mb-6">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm border dark:border-slate-700">
+            <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
               {form.id ? 'Edit Transaction' : 'Add Transaction'}
             </h2>
 
             <form onSubmit={submitTransaction} className="space-y-5">
               <input
-  placeholder="Category (e.g. Groceries, Rent, Salary)"
-  value={form.category}
-  onChange={e => setForm({ ...form, category: e.target.value })}
-  className="w-full px-4 py-4 text-lg rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
-  required
-/>
-
+                placeholder="Category (e.g. Groceries, Rent, Salary)"
+                value={form.category}
+                onChange={e => setForm({ ...form, category: e.target.value })}
+                className={inputClass}
+                required
+              />
 
               <input
                 type="number"
                 placeholder="Amount"
                 value={form.amount}
                 onChange={e => setForm({ ...form, amount: e.target.value })}
-                className="input"
+                className={inputClass}
                 required
               />
 
@@ -176,37 +170,36 @@ export default function BudgetPage() {
                 type="date"
                 value={form.date}
                 onChange={e => setForm({ ...form, date: e.target.value })}
-                className="input"
+                className={inputClass}
                 required
               />
 
               <select
                 value={form.type}
                 onChange={e => setForm({ ...form, type: e.target.value })}
-                className="input"
+                className={inputClass}
               >
                 <option value="EXPENSE">Expense</option>
                 <option value="INCOME">Income</option>
               </select>
 
               <textarea
-  placeholder="Description (optional – add notes, payment method, reference, etc.)"
-  value={form.description}
-  onChange={e => setForm({ ...form, description: e.target.value })}
-  rows={4}
-  className="w-full px-4 py-4 text-lg rounded-xl border border-gray-300 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
-/>
-
+                placeholder="Description (optional – add notes, payment method, reference, etc.)"
+                value={form.description}
+                onChange={e => setForm({ ...form, description: e.target.value })}
+                rows={4}
+                className={`${inputClass} resize-none`}
+              />
 
               <div className="flex gap-3">
-                <button className="flex-1 bg-blue-600 text-white py-3 rounded-xl font-semibold">
+                <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition-colors">
                   {form.id ? 'Update' : 'Add'}
                 </button>
                 {form.id && (
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="px-6 py-3 rounded-xl bg-gray-200 font-semibold"
+                    className="px-6 py-3 rounded-xl bg-gray-200 dark:bg-slate-600 dark:text-white font-semibold hover:bg-gray-300 dark:hover:bg-slate-500 transition-colors"
                   >
                     Cancel
                   </button>
@@ -216,9 +209,9 @@ export default function BudgetPage() {
           </div>
 
           {/* ---------- BUDGET CARD ---------- */}
-          <div className="bg-white rounded-2xl p-8 shadow-sm">
-            <h2 className="text-2xl font-bold mb-6">
-              Monthly Budget
+          <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-sm border dark:border-slate-700">
+            <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-white">
+              Set Monthly Budget
             </h2>
 
             <div className="space-y-5">
@@ -229,7 +222,7 @@ export default function BudgetPage() {
                   setMonth(e.target.value)
                   loadMonthlyLimit(e.target.value)
                 }}
-                className="input"
+                className={inputClass}
               />
 
               <input
@@ -237,14 +230,14 @@ export default function BudgetPage() {
                 placeholder="Monthly limit"
                 value={monthlyLimit}
                 onChange={e => setMonthlyLimit(e.target.value)}
-                className="input"
+                className={inputClass}
                 disabled={!month}
               />
 
               {month && (
                 <button
                   onClick={budgetExists ? updateLimit : setLimit}
-                  className="w-full py-3 rounded-xl text-white font-semibold bg-emerald-600 hover:bg-emerald-700"
+                  className="w-full py-3 rounded-xl text-white font-semibold bg-emerald-600 hover:bg-emerald-700 transition-colors"
                 >
                   {budgetExists ? 'Update Budget' : 'Set Budget'}
                 </button>
@@ -253,7 +246,7 @@ export default function BudgetPage() {
 
             {/* Existing budgets */}
             <div className="mt-8">
-              <h3 className="font-semibold text-gray-700 mb-4">
+              <h3 className="font-semibold text-gray-700 dark:text-gray-300 mb-4">
                 Existing Budgets
               </h3>
 
@@ -265,15 +258,15 @@ export default function BudgetPage() {
                       setMonth(b.month)
                       setMonthlyLimit(b.monthlyLimit)
                     }}
-                    className="cursor-pointer p-4 rounded-xl bg-slate-100 hover:bg-slate-200"
+                    className="cursor-pointer p-4 rounded-xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
                   >
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-gray-600 dark:text-gray-400">
                       {new Date(b.month + '-01').toLocaleString('default', {
                         month: 'short',
                         year: 'numeric'
                       })}
                     </div>
-                    <div className="font-bold text-lg">
+                    <div className="font-bold text-lg text-gray-900 dark:text-white">
                       ₹{b.monthlyLimit.toLocaleString()}
                     </div>
                   </div>
@@ -287,11 +280,3 @@ export default function BudgetPage() {
     </div>
   )
 }
-
-/* ---------- INPUT STYLE ---------- */
-const inputClass =
-  'w-full px-4 py-3 rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500'
-
-const style = document.createElement('style')
-style.innerHTML = `.input{${inputClass.replace(/ /g, ';')}}`
-document.head.appendChild(style)

@@ -7,3 +7,5 @@ html {
 #transactions {
   scroll-margin-top: 6rem; /* Adjust based on your navbar height */
 }
+
+@variant dark (&:where(.dark, .dark *));
