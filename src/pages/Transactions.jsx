@@ -14,7 +14,8 @@ export default function Transactions() {
   const [searchInput, setSearchInput] = useState('')
   const [search, setSearch] = useState('')
   const [typeFilter, setTypeFilter] = useState('ALL')
-  const [exportMonth, setExportMonth] = useState('')
+  const [startMonth, setStartMonth] = useState('')
+  const [endMonth, setEndMonth] = useState('')
   const [columns, setColumns] = useState({
     category: true, amount: true, date: true, type: true, receipt: true, actions: true
   })
@@ -76,16 +77,33 @@ export default function Transactions() {
     showToast('Transaction deleted', 'info'); loadTransactions()
   }
 
-  const exportByMonth = async (format) => {
-    if (!exportMonth) { showToast('Select month first', 'error'); return }
-    const res = await api.get(`/transactions/export/${format}`, {
-      params: { month: exportMonth }, responseType: 'blob'
-    })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(res.data)
-    a.download = `transactions-${exportMonth}.${format === 'excel' ? 'xlsx' : 'csv'}`
-    a.click()
+ const exportByMonthRange = async (format) => {
+  if (startMonth > endMonth) {
+    showToast('Start month cannot be after end month', 'error')
+    return
   }
+
+  const res = await api.get(`/transactions/export/${format}`, {
+    params: { startMonth, endMonth },
+    responseType: 'blob'
+  })
+
+  const url = window.URL.createObjectURL(new Blob([res.data]))
+  const a = document.createElement('a')
+  a.href = url
+  a.download = `transactions-${startMonth}-${endMonth}.${format === 'excel' ? 'xlsx' : 'csv'}`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+
+  window.URL.revokeObjectURL(url)
+
+  // Reset UI fields
+  setStartMonth('')
+  setEndMonth('')
+}
+
+  
 
   useEffect(() => {
     const t = setTimeout(() => { setPageNo(1); setSearch(searchInput) }, 500)
@@ -142,6 +160,31 @@ export default function Transactions() {
 
       {/* CONTROLS */}
       <div className="flex flex-wrap gap-4 mb-6 items-center">
+        <label>Start Month:</label>
+        <input
+          type="month"
+          value={startMonth}
+          onChange={e => setStartMonth(e.target.value)}
+
+          className="border dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
+        />
+        <label>End Month:</label>
+        <input
+          type="month"
+          value={endMonth}
+          onChange={e => setEndMonth(e.target.value)}
+          min={startMonth}
+          className="border dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
+        />
+
+        <button disabled={!startMonth || !endMonth} onClick={() => exportByMonthRange('csv')} className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-colors">
+          Export CSV
+        </button>
+        <button disabled={!startMonth || !endMonth} onClick={() => exportByMonthRange('excel')} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+          Export Excel
+        </button>
+      </div>
+      <div className="flex flex-wrap gap-4 mb-6 items-center">
         <input
           value={searchInput}
           onChange={e => setSearchInput(e.target.value)}
@@ -149,19 +192,7 @@ export default function Transactions() {
           className="border dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 px-4 py-2 rounded-lg w-64 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
         />
 
-        <input
-          type="month"
-          value={exportMonth}
-          onChange={e => setExportMonth(e.target.value)}
-          className="border dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
-        />
 
-        <button onClick={() => exportByMonth('csv')} className="bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg transition-colors">
-          Export CSV
-        </button>
-        <button onClick={() => exportByMonth('excel')} className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
-          Export Excel
-        </button>
       </div>
 
       {/* COLUMN TOGGLE */}

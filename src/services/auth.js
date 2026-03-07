@@ -29,8 +29,12 @@ export const getAccessToken = () =>
 export const register = data =>
   api.post('/auth/register', data)
 
-export const login = async data => {
-  const res = await api.post('/auth/login', data)
+export const login = async (type, data) => {
+
+  const res =
+    type === 'username'
+      ? await api.post('/auth/login', data)
+      : await api.post('/auth/login-email', data)
 
   if (!res.data?.token) {
     throw new Error('Access token missing in response')
