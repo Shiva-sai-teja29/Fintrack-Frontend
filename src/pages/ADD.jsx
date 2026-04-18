@@ -17,8 +17,32 @@ export default function BudgetPage() {
     amount: '',
     date: '',
     type: 'EXPENSE',
-    description: ''
+    description: '',
+    paymentType:'OTHERS'
   })
+  const paymentTypes = ["CASH_PHYSICAL_CURRENCY",
+    "DEBIT_CARD",
+    "CREDIT_CARD",
+    "PREPAID_CARDS",
+    "UPI_GOOGLEPAY",
+    "UPI_PHONEPE",
+    "UPI_BHIM",
+    "UPI_PAYTM",
+    "UPI_AMAZON_PAY",
+    "DIGITAL_WALLET_PAYTM",
+    "DIGITAL_WALLET_MOBIKWIK",
+    "DIGITAL_WALLET_AMAZON_PAY",
+    "DIGITAL_WALLET_PHONEPE",
+    "BANK_TRANSFERS_NEFT",
+    "BANK_TRANSFERS_RTGS",
+    "BANK_TRANSFERS_IMPS",
+    "NET_BANKING",
+    "BNPL_LAZYPAY",
+    "BNPL_ZESTMONEY",
+    "AUTOPAY_RECURRING_PAYMENTS",
+    "CHEQUES",
+    "DEMAND_DRAFTS",
+    "OTHERS"];
 
   const [toast, setToast] = useState({ message: '', type: 'success' })
 
@@ -73,7 +97,7 @@ export default function BudgetPage() {
   }
 
   const resetForm = () => {
-    setForm({ id: null, category: '', amount: '', date: '', type: 'EXPENSE', description: '' })
+    setForm({ id: null, category: '', amount: '', date: '', type: 'EXPENSE', description: '', paymentType: 'OTHERS'})
   }
 
   /* -------------------- BUDGET -------------------- */
@@ -182,7 +206,19 @@ export default function BudgetPage() {
                 <option value="EXPENSE">Expense</option>
                 <option value="INCOME">Income</option>
               </select>
-
+              
+              <select
+              value={form.paymentType}
+                onChange={e => setForm({ ...form, paymentType: e.target.value })}
+                className={inputClass}
+              >
+                {paymentTypes.map((type) => (
+                  <option key={type} value={type}>
+                    {type}
+                  </option>
+                ))}
+              </select>  
+              
               <textarea
                 placeholder="Description (optional – add notes, payment method, reference, etc.)"
                 value={form.description}

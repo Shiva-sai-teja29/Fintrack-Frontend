@@ -17,7 +17,7 @@ export default function Transactions() {
   const [startMonth, setStartMonth] = useState('')
   const [endMonth, setEndMonth] = useState('')
   const [columns, setColumns] = useState({
-    category: true, amount: true, date: true, type: true, receipt: true, actions: true
+    category: true, amount: true, date: true, type: true, receipt: true, actions: true, payment:true
   })
   const [toast, setToast] = useState({ message: '', type: 'success' })
   const [previewUrl, setPreviewUrl] = useState(null)
@@ -159,8 +159,9 @@ export default function Transactions() {
       </div>
 
       {/* CONTROLS */}
-      <div className="flex flex-wrap gap-4 mb-6 items-center">
-        <label>Start Month:</label>
+      <div className="flex flex-wrap gap-4 mb-6 items-center bg-gray-100 dark:bg-slate-700">
+        <label
+        className="flex gap-2 items-center text-gray-700 dark:text-gray-300 cursor-pointer">Start Month:</label>
         <input
           type="month"
           value={startMonth}
@@ -168,7 +169,8 @@ export default function Transactions() {
 
           className="border dark:border-slate-600 bg-white dark:bg-slate-800 text-gray-900 dark:text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-colors"
         />
-        <label>End Month:</label>
+        <label
+        className="flex gap-2 items-center text-gray-700 dark:text-gray-300 cursor-pointer">End Month:</label>
         <input
           type="month"
           value={endMonth}
@@ -220,6 +222,7 @@ export default function Transactions() {
               {columns.date && <th onClick={() => handleSort('date')} className={thClass}>Date</th>}
               {columns.type && <th onClick={() => handleSort('type')} className={thClass}>Type</th>}
               {columns.receipt && <th className={thClass}>Receipt</th>}
+              {columns.payment && <th className={thClass}>Payment</th>}
               {columns.actions && <th className={thClass}>Actions</th>}
             </tr>
           </thead>
@@ -261,7 +264,7 @@ export default function Transactions() {
                     )}
                   </td>
                 )}
-
+                {columns.payment && <td className={tdClass}>{t.paymentType}</td>}
                 {columns.actions && (
                   <td className={tdClass}>
                     <div className="flex gap-2">
